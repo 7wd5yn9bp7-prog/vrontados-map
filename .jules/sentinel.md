@@ -1,0 +1,4 @@
+## 2024-05-24 - Secure API Key Handling for Dockerized Static Frontends
+**Vulnerability:** Hardcoded `GOOGLE_MAPS_API_KEY` in `index.html`.
+**Learning:** For static HTML applications served via Nginx in Docker, API keys cannot be injected via traditional backend environment variables (like `process.env`). A robust pattern is using a custom `docker-entrypoint.sh` to read environment variables at runtime and generate a `config.js` file, which is then loaded by the frontend.
+**Prevention:** Never hardcode secrets in frontend code. Always use runtime configuration injection for containerized deployments and provide a `.example` config file while git-ignoring the actual config file to prevent accidental commits.
