@@ -11,3 +11,7 @@ Only add entries for:
 Format: `## YYYY-MM-DD - [Title]
 **Learning:** [Insight]
 **Action:** [How to apply next time]`
+
+## 2024-05-24 - DocumentFragment for batch DOM insertions
+**Learning:** The application renders multiple elements (like place cards and gallery cards) dynamically. Directly appending each element to the DOM in a loop causes multiple layout reflows and repaints, which is a performance bottleneck for list rendering.
+**Action:** Use `DocumentFragment` to batch DOM insertions outside the loop. This minimizes layout reflows and repaints, improving rendering performance from O(N) to O(1) DOM updates.
