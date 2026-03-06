@@ -11,3 +11,7 @@ Only add entries for:
 Format: `## YYYY-MM-DD - [Title]
 **Learning:** [Insight]
 **Action:** [How to apply next time]`
+
+## 2026-03-06 - Batching DOM Insertions with DocumentFragment
+**Learning:** Appending DOM nodes one by one in a loop causes repeated layout reflows and repaints, which is a significant bottleneck when rendering a large number of cards.
+**Action:** Always batch DOM insertions by creating a `DocumentFragment`, appending all new elements to the fragment, and then appending the fragment to the DOM in a single operation.
