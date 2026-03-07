@@ -1,13 +1,5 @@
 # BOLT'S JOURNAL - CRITICAL LEARNINGS ONLY
 
-This journal is for recording critical performance learnings.
-Only add entries for:
-- A performance bottleneck specific to this codebase's architecture
-- An optimization that surprisingly DIDN'T work (and why)
-- A rejected change with a valuable lesson
-- A codebase-specific performance pattern or anti-pattern
-- A surprising edge case in how this app handles performance
-
-Format: `## YYYY-MM-DD - [Title]
-**Learning:** [Insight]
-**Action:** [How to apply next time]`
+## 2024-10-24 - DocumentFragment Batching
+**Learning:** The application renders lists of places and gallery cards by dynamically constructing elements inside a `forEach` loop and immediately appending them to the container (e.g., `container.appendChild(card);`). This causes a separate layout reflow and repaint for each card. Using `DocumentFragment` is highly effective here since the data array is relatively small and can be batched entirely off-DOM before appending, which only triggers a single reflow.
+**Action:** When dynamically generating multiple sibling elements in a loop, always default to constructing them within a `DocumentFragment` and attaching the fragment to the DOM once after the loop, to maximize performance.
