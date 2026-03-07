@@ -3,6 +3,7 @@
 
 <head>
     <meta charset="UTF-8">
+    <script src="config.js"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Αξιοθέατα Βροντάδου - Χάρτης</title>
     <meta name="description"
@@ -1290,11 +1291,27 @@
         }
     </script>
 
-    <!-- Google Maps API -->
-    <script async defer
-        src="https://maps.googleapis.com/maps/api/js?key=AIzaSyDp2IT1eDBenf32sx9wK9itoLgN6JjEHBw&callback=initMap"
-        onerror="handleMapError()">
-        </script>
+    <!-- Google Maps API Loader -->
+    <script>
+        window.onload = function() {
+            // Check if config exists and has a valid key
+            if (!window.CONFIG || !window.CONFIG.GOOGLE_MAPS_API_KEY || window.CONFIG.GOOGLE_MAPS_API_KEY === 'YOUR_API_KEY_HERE') {
+                console.error("Google Maps API key is missing or invalid.");
+                handleMapError();
+                return;
+            }
+
+            // Create script tag dynamically
+            const script = document.createElement('script');
+            script.src = `https://maps.googleapis.com/maps/api/js?key=${window.CONFIG.GOOGLE_MAPS_API_KEY}&callback=initMap`;
+            script.async = true;
+            script.defer = true;
+            script.onerror = handleMapError;
+
+            // Append to body
+            document.head.appendChild(script);
+        };
+    </script>
 </body>
 
 </html>
