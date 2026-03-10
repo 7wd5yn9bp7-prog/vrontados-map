@@ -11,3 +11,7 @@ Only add entries for:
 Format: `## YYYY-MM-DD - [Title]
 **Learning:** [Insight]
 **Action:** [How to apply next time]`
+
+## 2024-05-18 - DocumentFragment for DOM Insertions
+**Learning:** The application uses pure vanilla JavaScript and initially rendered lists (`renderGalleryCards`, `renderPlaceCards`) by appending elements one by one inside a `forEach` loop. This causes O(N) layout reflows and repaints.
+**Action:** Use `document.createDocumentFragment()` to batch DOM insertions in vanilla JS rendering loops, reducing reflows to O(1).
