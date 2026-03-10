@@ -1,0 +1,4 @@
+## 2024-03-10 - [CRITICAL] Hardcoded API Key Exposure
+**Vulnerability:** A plain-text Google Maps API key was hardcoded directly into the `index.html` file within the `<script>` tag loading the Google Maps API.
+**Learning:** Hardcoding secrets directly in frontend files exposes them immediately when the file is served or if the repository is public. This is a common pattern for fast prototyping that fails critically in production. In this app's architecture, there was no build process to inject secrets, leading to a static insertion.
+**Prevention:** Implement a dynamic configuration loading strategy using a `config.js` file excluded from version control via `.gitignore`. A `config.example.js` acts as a template, and an entrypoint script dynamically generates the actual configuration from environment variables at runtime, ensuring secrets remain secure in both development and production environments.
