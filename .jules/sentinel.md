@@ -1,0 +1,4 @@
+## 2024-05-24 - Dynamic Configuration Injection for Static Apps
+**Vulnerability:** Hardcoded API keys (like Google Maps) in static HTML files are exposed to source control and make it difficult to rotate keys across environments.
+**Learning:** Static HTML applications typically run without a backend to supply environment variables at runtime. When containerized (e.g., via Docker), configuration must be injected before serving static assets.
+**Prevention:** Implement a dynamic configuration pattern. Use a `.gitignore`d `config.js` file for local development and a `docker-entrypoint.sh` script to dynamically generate `config.js` from environment variables before Nginx starts serving the application. The frontend then loads this configuration object to dynamically inject sensitive scripts.
