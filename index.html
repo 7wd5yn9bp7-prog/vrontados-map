@@ -1101,7 +1101,7 @@
                             <h3>${place.name}</h3>
                             <p>${place.description}</p>
                             <div class="card-actions">
-                                <button class="street-view-btn" onclick="openStreetView(${place.lat}, ${place.lng})">
+                                <button class="street-view-btn" onclick="openStreetView(${place.lat}, ${place.lng})" aria-label="Street View για ${place.name.replace(/"/g, '&quot;')}">
                                     🏙️ Street View
                                 </button>
                             </div>
@@ -1154,10 +1154,10 @@
                     <p>${place.description}</p>
                     <div class="place-distance">📍 ~${formatDistance(dist)} από το κέντρο</div>
                     <div class="card-actions">
-                        <button class="map-view-btn" onclick="showOnMap(${index})">
+                        <button class="map-view-btn" onclick="showOnMap(${index})" aria-label="Δείτε ${place.name.replace(/"/g, '&quot;')} στον Χάρτη">
                             📍 Δείτε στον Χάρτη
                         </button>
-                        <button class="street-view-btn" onclick="openStreetView(${place.lat}, ${place.lng})">
+                        <button class="street-view-btn" onclick="openStreetView(${place.lat}, ${place.lng})" aria-label="Street View για ${place.name.replace(/"/g, '&quot;')}">
                             🏙️ Street View
                         </button>
                     </div>
@@ -1218,7 +1218,7 @@
                     <p>${place.description}</p>
                     <div class="place-distance">📍 ~${formatDistance(dist)} από το κέντρο</div>
                     <div class="card-actions">
-                        <button class="street-view-btn" onclick="event.stopPropagation(); openStreetView(${place.lat}, ${place.lng})">
+                        <button class="street-view-btn" onclick="event.stopPropagation(); openStreetView(${place.lat}, ${place.lng})" aria-label="Street View για ${place.name.replace(/"/g, '&quot;')}">
                             🏙️ Street View
                         </button>
                     </div>
