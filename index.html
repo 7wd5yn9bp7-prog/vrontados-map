@@ -1290,11 +1290,30 @@
         }
     </script>
 
-    <!-- Google Maps API -->
-    <script async defer
-        src="https://maps.googleapis.com/maps/api/js?key=AIzaSyDp2IT1eDBenf32sx9wK9itoLgN6JjEHBw&callback=initMap"
-        onerror="handleMapError()">
-        </script>
+    <!-- Configuration file -->
+    <script src="config.js"></script>
+
+    <!-- Google Maps API Dynamic Loader -->
+    <script>
+        (function() {
+            const apiKey = window.CONFIG?.GOOGLE_MAPS_API_KEY;
+
+            // Fail securely if key is missing or is the default placeholder
+            if (!apiKey || apiKey === 'YOUR_API_KEY_HERE') {
+                console.warn('Google Maps API key is missing or invalid.');
+                // Wait for DOM to be ready before calling handleMapError
+                document.addEventListener('DOMContentLoaded', handleMapError);
+                return;
+            }
+
+            const script = document.createElement('script');
+            script.src = `https://maps.googleapis.com/maps/api/js?key=${apiKey}&callback=initMap`;
+            script.async = true;
+            script.defer = true;
+            script.onerror = handleMapError;
+            document.head.appendChild(script);
+        })();
+    </script>
 </body>
 
 </html>
