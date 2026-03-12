@@ -1,0 +1,9 @@
+## 2024-05-14 - Prevent Hardcoded Client-Side API Keys
+**Vulnerability:** A valid Google Maps API key was hardcoded directly inside `index.html` within a `<script>` tag. This is a critical security risk as it exposes the key in source control and directly to anyone accessing the site, risking abuse and quota exhaustion.
+**Learning:** For containerized static applications (like this Nginx alpine setup), secrets cannot be injected via traditional backend `.env` files. We must decouple the configuration from the source.
+**Prevention:** Implement a dynamic script loading pattern where `index.html` pulls from an external `config.js` file. The `config.js` file is generated at runtime by a Docker entrypoint script (`docker-entrypoint.sh`) that reads the `GOOGLE_MAPS_API_KEY` environment variable and injects it into a template (`config.example.js`), replacing a placeholder. Make sure `config.js` is added to `.gitignore`.
+
+## 2024-05-14 - Security Fix Side Effects: Dynamic Script Injection
+**Vulnerability:** When dynamically injecting scripts to protect API keys, naive injection patterns can cause performance regressions and script failures.
+**Learning:** Using `window.onload = function() {...}` for script injection in a static app overrides existing handlers and delays loading significantly. Also, using `sed "s/YOUR_API_KEY/$KEY/g"` fails if the injected API key or secret contains a `/` character.
+**Prevention:** Use an Immediately Invoked Function Expression (IIFE) for dynamic script injection to avoid polluting the global scope or overriding handlers. For `sed` injection in Docker entrypoints, always use alternative delimiters like `|` (`sed "s|YOUR_API_KEY|$KEY|g"`) to prevent collision with characters in secrets.
