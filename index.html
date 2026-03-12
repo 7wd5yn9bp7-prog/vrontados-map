@@ -919,6 +919,11 @@
             return km.toFixed(1) + 'km';
         }
 
+        // Performance: Pre-calculate distances once to avoid redundant computations during rendering
+        places.forEach(place => {
+            place.distance = calculateDistance(VRONTADOS_CENTER.lat, VRONTADOS_CENTER.lng, place.lat, place.lng);
+        });
+
         // Fit all markers in view
         function fitAllMarkers() {
             if (markers.length === 0) return;
@@ -1142,12 +1147,16 @@
             const container = document.getElementById('galleryGrid');
             if (container.children.length > 0) return; // Already rendered
 
+            // Performance: Use DocumentFragment to batch DOM insertions and prevent layout thrashing
+            const fragment = document.createDocumentFragment();
+
             places.forEach((place, index) => {
                 const card = document.createElement('div');
                 card.className = 'gallery-card';
                 card.style.animationDelay = `${index * 0.07}s`;
 
-                const dist = calculateDistance(VRONTADOS_CENTER.lat, VRONTADOS_CENTER.lng, place.lat, place.lng);
+                // Performance: Use pre-calculated distance
+                const dist = place.distance;
 
                 card.innerHTML = `
                     <h3>${place.name}</h3>
@@ -1162,8 +1171,9 @@
                         </button>
                     </div>
                 `;
-                container.appendChild(card);
+                fragment.appendChild(card);
             });
+            container.appendChild(fragment);
         }
 
         function showOnMap(index) {
@@ -1191,6 +1201,9 @@
         function renderPlaceCards() {
             const container = document.getElementById('placesList');
 
+            // Performance: Use DocumentFragment to batch DOM insertions
+            const fragment = document.createDocumentFragment();
+
             places.forEach((place, index) => {
                 const card = document.createElement('div');
                 card.className = 'place-card';
@@ -1210,7 +1223,8 @@
                     }
                 });
 
-                const dist = calculateDistance(VRONTADOS_CENTER.lat, VRONTADOS_CENTER.lng, place.lat, place.lng);
+                // Performance: Use pre-calculated distance
+                const dist = place.distance;
 
                 card.innerHTML = `
                     <div class="place-number">${index + 1}</div>
@@ -1253,8 +1267,9 @@
                     }
                 });
 
-                container.appendChild(card);
+                fragment.appendChild(card);
             });
+            container.appendChild(fragment);
         }
 
         function openStreetView(lat, lng) {
