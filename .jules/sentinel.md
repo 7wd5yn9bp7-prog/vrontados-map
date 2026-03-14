@@ -1,0 +1,4 @@
+## 2026-03-14 - Prevent Hardcoded Secret Exposure in Static Assets
+**Vulnerability:** Google Maps API key was hardcoded directly in `index.html`. In a static application, secrets cannot simply be moved to an `.env` file because there is no server-side execution to inject them at runtime without exposing the `.env` file or hardcoding them again during build.
+**Learning:** For containerized static applications (like Nginx serving HTML), environment variables provided at deployment (e.g., via Cloud Run or Docker runtime) need to be injected before the web server starts.
+**Prevention:** Use a `docker-entrypoint.sh` script to perform a runtime injection (e.g., using `sed`) into a configuration file (like `config.js`) right before the main Nginx process starts. This keeps the codebase free of secrets while allowing dynamic configuration at deployment.
