@@ -1,0 +1,5 @@
+
+## 2026-03-15 - Prevent Hardcoded API Keys using Runtime Injection for Static Containers
+**Vulnerability:** A static Google Maps API key was hardcoded in `index.html`. For public repositories, this exposes the API key to abuse. Even for private repositories, managing secrets in static HTML files is insecure and prevents different environments (dev/prod) from using their own keys without rebuilding the container.
+**Learning:** Containerized static applications (e.g., Nginx serving HTML/JS) pose a unique challenge for secret injection because environment variables aren't natively accessible to the client-side browser code at runtime. Static configuration requires a bridge to become dynamic.
+**Prevention:** Implement a "Runtime Configuration Injection" pattern. Extract configuration into a separate file (`config.js` with placeholders like `YOUR_API_KEY_HERE`), and use a Docker entrypoint script to `sed` (replace) these placeholders with actual environment variables (`$GOOGLE_MAPS_API_KEY`) at container startup, *before* Nginx serves the files. Then, write client-side logic to ensure the key is actually replaced before performing sensitive operations or requests.
