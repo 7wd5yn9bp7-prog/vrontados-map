@@ -808,13 +808,13 @@
             </div>
 
             <div class="map-controls">
-                <button id="viewToggle" class="map-btn">
+                <button id="viewToggle" class="map-btn" aria-label="Προβολή Συλλογής">
                     <span>🖼️ Προβολή Συλλογής</span>
                 </button>
-                <button id="mapTypeToggle" class="map-btn">
+                <button id="mapTypeToggle" class="map-btn" aria-label="Προβολή Δορυφόρου">
                     <span>🛰️ Δορυφόρος</span>
                 </button>
-                <button id="fitAllBtn" class="map-btn">
+                <button id="fitAllBtn" class="map-btn" aria-label="Προβολή όλων των σημείων στον χάρτη">
                     <span>📍 Όλα τα σημεία</span>
                 </button>
             </div>
@@ -1024,9 +1024,11 @@
                 if (isSatellite) {
                     map.setMapTypeId('roadmap');
                     mapTypeToggle.innerHTML = '<span>🛰️ Δορυφόρος</span>';
+                    mapTypeToggle.setAttribute('aria-label', 'Προβολή Δορυφόρου');
                 } else {
                     map.setMapTypeId('satellite');
                     mapTypeToggle.innerHTML = '<span>🗺️ Χάρτης</span>';
+                    mapTypeToggle.setAttribute('aria-label', 'Προβολή Χάρτη');
                 }
             });
 
@@ -1039,9 +1041,11 @@
                 if (isGallery) {
                     galleryView.classList.add('hidden');
                     viewToggle.innerHTML = '<span>🖼️ Προβολή Συλλογής</span>';
+                    viewToggle.setAttribute('aria-label', 'Προβολή Συλλογής');
                 } else {
                     galleryView.classList.remove('hidden');
                     viewToggle.innerHTML = '<span>🗺️ Επιστροφή στον Χάρτη</span>';
+                    viewToggle.setAttribute('aria-label', 'Επιστροφή στον Χάρτη');
                     renderGalleryCards();
                 }
             });
@@ -1095,13 +1099,14 @@
                     animation: google.maps.Animation.DROP
                 });
 
+                const safeName = place.name.replace(/"/g, '&quot;');
                 const infoWindow = new google.maps.InfoWindow({
                     content: `
                         <div class="info-window">
                             <h3>${place.name}</h3>
                             <p>${place.description}</p>
                             <div class="card-actions">
-                                <button class="street-view-btn" onclick="openStreetView(${place.lat}, ${place.lng})">
+                                <button class="street-view-btn" aria-label="Street View για ${safeName}" onclick="openStreetView(${place.lat}, ${place.lng})">
                                     🏙️ Street View
                                 </button>
                             </div>
@@ -1148,16 +1153,17 @@
                 card.style.animationDelay = `${index * 0.07}s`;
 
                 const dist = calculateDistance(VRONTADOS_CENTER.lat, VRONTADOS_CENTER.lng, place.lat, place.lng);
+                const safeName = place.name.replace(/"/g, '&quot;');
 
                 card.innerHTML = `
                     <h3>${place.name}</h3>
                     <p>${place.description}</p>
                     <div class="place-distance">📍 ~${formatDistance(dist)} από το κέντρο</div>
                     <div class="card-actions">
-                        <button class="map-view-btn" onclick="showOnMap(${index})">
+                        <button class="map-view-btn" aria-label="Δείτε το ${safeName} στον Χάρτη" onclick="showOnMap(${index})">
                             📍 Δείτε στον Χάρτη
                         </button>
-                        <button class="street-view-btn" onclick="openStreetView(${place.lat}, ${place.lng})">
+                        <button class="street-view-btn" aria-label="Street View για ${safeName}" onclick="openStreetView(${place.lat}, ${place.lng})">
                             🏙️ Street View
                         </button>
                     </div>
@@ -1173,6 +1179,7 @@
             // Hide gallery
             galleryView.classList.add('hidden');
             viewToggle.innerHTML = '<span>🖼️ Προβολή Συλλογής</span>';
+            viewToggle.setAttribute('aria-label', 'Προβολή Συλλογής');
 
             // Focus on marker
             infoWindows.forEach(iw => iw.close());
@@ -1211,6 +1218,7 @@
                 });
 
                 const dist = calculateDistance(VRONTADOS_CENTER.lat, VRONTADOS_CENTER.lng, place.lat, place.lng);
+                const safeName = place.name.replace(/"/g, '&quot;');
 
                 card.innerHTML = `
                     <div class="place-number">${index + 1}</div>
@@ -1218,7 +1226,7 @@
                     <p>${place.description}</p>
                     <div class="place-distance">📍 ~${formatDistance(dist)} από το κέντρο</div>
                     <div class="card-actions">
-                        <button class="street-view-btn" onclick="event.stopPropagation(); openStreetView(${place.lat}, ${place.lng})">
+                        <button class="street-view-btn" aria-label="Street View για ${safeName}" onclick="event.stopPropagation(); openStreetView(${place.lat}, ${place.lng})">
                             🏙️ Street View
                         </button>
                     </div>
