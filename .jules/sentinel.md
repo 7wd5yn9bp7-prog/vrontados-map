@@ -1,0 +1,4 @@
+## 2024-05-24 - Hardcoded Google Maps API Key
+**Vulnerability:** A valid Google Maps API key was hardcoded in `index.html`. This allows anyone to extract the key and use it, potentially exhausting the quota or incurring significant financial costs for the account owner.
+**Learning:** Hardcoding secrets directly in client-side HTML or JS files is a critical vulnerability. Even if the codebase is private, the final bundle exposes these keys to end-users.
+**Prevention:** Avoid committing secrets. Use configuration files that act as placeholders (e.g., `config.js` with `'YOUR_API_KEY_HERE'`). Inject secrets dynamically at runtime through CI/CD pipelines or container entrypoint scripts (e.g., using `sed` in `docker-entrypoint.sh` to read environment variables).
