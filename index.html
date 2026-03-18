@@ -16,6 +16,33 @@
     <link rel="dns-prefetch" href="https://maps.gstatic.com">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <style>
+        /* Skip Link */
+        .skip-link {
+            position: absolute;
+            top: -100px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--primary);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            z-index: 2001;
+            text-decoration: none;
+            transition: top 0.3s ease;
+            box-shadow: var(--shadow);
+        }
+
+        .skip-link:focus {
+            top: 20px;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(26, 115, 232, 0.4), var(--shadow);
+        }
+
+        #mapContainer:focus-visible {
+            outline: none;
+        }
+
         :root {
             --primary: #1a73e8;
             --primary-dark: #1557b0;
@@ -778,6 +805,8 @@
 </head>
 
 <body>
+    <a href="#mapContainer" class="skip-link">Μετάβαση στον Χάρτη</a>
+
     <div class="loading-overlay" id="loadingOverlay">
         <div class="loading-spinner" id="loadingSpinner"></div>
         <div class="loading-text" id="loadingText">Φόρτωση χάρτη...</div>
@@ -795,7 +824,7 @@
             </div>
         </aside>
 
-        <main class="map-container" id="mapContainer">
+        <main class="map-container" id="mapContainer" tabindex="-1">
             <div id="map"></div>
 
             <div id="galleryView" class="gallery-view hidden">
