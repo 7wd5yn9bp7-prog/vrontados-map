@@ -892,6 +892,16 @@
             }
         ];
 
+        // Utility for preventing DOM-based XSS
+        function escapeHTML(str) {
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
         // Vrontados center for distance calculations
         const VRONTADOS_CENTER = { lat: 38.4080, lng: 26.1300 };
 
@@ -1098,8 +1108,8 @@
                 const infoWindow = new google.maps.InfoWindow({
                     content: `
                         <div class="info-window">
-                            <h3>${place.name}</h3>
-                            <p>${place.description}</p>
+                            <h3>${escapeHTML(place.name)}</h3>
+                            <p>${escapeHTML(place.description)}</p>
                             <div class="card-actions">
                                 <button class="street-view-btn" onclick="openStreetView(${place.lat}, ${place.lng})">
                                     🏙️ Street View
@@ -1150,8 +1160,8 @@
                 const dist = calculateDistance(VRONTADOS_CENTER.lat, VRONTADOS_CENTER.lng, place.lat, place.lng);
 
                 card.innerHTML = `
-                    <h3>${place.name}</h3>
-                    <p>${place.description}</p>
+                    <h3>${escapeHTML(place.name)}</h3>
+                    <p>${escapeHTML(place.description)}</p>
                     <div class="place-distance">📍 ~${formatDistance(dist)} από το κέντρο</div>
                     <div class="card-actions">
                         <button class="map-view-btn" onclick="showOnMap(${index})">
@@ -1214,8 +1224,8 @@
 
                 card.innerHTML = `
                     <div class="place-number">${index + 1}</div>
-                    <h3>${place.name}</h3>
-                    <p>${place.description}</p>
+                    <h3>${escapeHTML(place.name)}</h3>
+                    <p>${escapeHTML(place.description)}</p>
                     <div class="place-distance">📍 ~${formatDistance(dist)} από το κέντρο</div>
                     <div class="card-actions">
                         <button class="street-view-btn" onclick="event.stopPropagation(); openStreetView(${place.lat}, ${place.lng})">
