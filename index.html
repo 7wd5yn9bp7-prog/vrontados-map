@@ -774,10 +774,38 @@
                 transform: rotate(360deg);
             }
         }
+
+        /* Skip Link */
+        .skip-link {
+            position: absolute;
+            top: -60px;
+            left: 0;
+            background: var(--primary);
+            color: white;
+            padding: 12px 24px;
+            z-index: 2001;
+            transition: top 0.3s ease;
+            text-decoration: none;
+            font-weight: 600;
+            border-bottom-right-radius: 8px;
+            box-shadow: var(--shadow);
+        }
+
+        .skip-link:focus {
+            top: 0;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(26, 115, 232, 0.4);
+        }
+
+        #mapContainer:focus-visible {
+            outline: none;
+        }
     </style>
 </head>
 
 <body>
+    <a href="#mapContainer" class="skip-link">Μετάβαση στον Χάρτη</a>
+
     <div class="loading-overlay" id="loadingOverlay">
         <div class="loading-spinner" id="loadingSpinner"></div>
         <div class="loading-text" id="loadingText">Φόρτωση χάρτη...</div>
@@ -795,7 +823,7 @@
             </div>
         </aside>
 
-        <main class="map-container" id="mapContainer">
+        <main class="map-container" id="mapContainer" tabindex="-1">
             <div id="map"></div>
 
             <div id="galleryView" class="gallery-view hidden">
