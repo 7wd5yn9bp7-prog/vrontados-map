@@ -1,3 +1,6 @@
 ## 2024-10-24 - Interactive Cards Accessibility
 **Learning:** The application uses `div` elements for interactive "cards" (like `.place-card`) without native button semantics.
 **Action:** When creating or modifying such cards, always enforce `role="button"`, `tabindex="0"`, `aria-label`, and `keydown` listeners for Enter/Space to ensure keyboard accessibility.
+## 2024-05-18 - Nested Interactive Element Anti-Pattern
+**Learning:** When making container elements (like `.gallery-card`) clickable for mouse users, applying `role="button"` and `aria-label` to the container itself when it contains other interactive elements (like inner buttons) is a severe accessibility anti-pattern. The `aria-label` entirely overwrites the container's content in the accessibility tree, hiding important text (descriptions, distances) from screen readers. Furthermore, nesting interactive elements violates WCAG standards.
+**Action:** Instead of making the container a semantic button, rely on the inner semantic buttons (`.map-view-btn`) for keyboard and screen reader access. Use `:focus-within` on the container to provide visual feedback when an inner button is focused. Provide a simple click listener on the container for mouse users, but ensure inner buttons call `event.stopPropagation()`.
