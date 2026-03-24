@@ -1147,6 +1147,19 @@
                 card.className = 'gallery-card';
                 card.style.animationDelay = `${index * 0.07}s`;
 
+                // Accessibility
+                card.setAttribute('role', 'button');
+                card.setAttribute('tabindex', '0');
+                card.setAttribute('aria-label', `Προβολή στο χάρτη: ${place.name}`);
+
+                // Keyboard support
+                card.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        showOnMap(index);
+                    }
+                });
+
                 const dist = calculateDistance(VRONTADOS_CENTER.lat, VRONTADOS_CENTER.lng, place.lat, place.lng);
 
                 card.innerHTML = `
