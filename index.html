@@ -178,7 +178,7 @@
             border-color: var(--primary);
         }
 
-        .place-card:focus-visible {
+        .place-card:focus-within {
             outline: none;
             border-color: var(--primary);
             box-shadow: 0 0 0 3px rgba(26, 115, 232, 0.4);
@@ -377,6 +377,9 @@
 
         .card-actions {
             margin-top: 16px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
         }
 
         /* Gallery View */
@@ -1197,20 +1200,9 @@
                 card.id = `place-${index}`;
                 card.style.animationDelay = `${index * 0.05}s`;
 
-                // Accessibility
-                card.setAttribute('role', 'button');
-                card.setAttribute('tabindex', '0');
-                card.setAttribute('aria-label', `Προβολή ${place.name}`);
-
-                // Keyboard support
-                card.addEventListener('keydown', (e) => {
-                    if (e.key === 'Enter' || e.key === ' ') {
-                        e.preventDefault();
-                        card.click();
-                    }
-                });
-
                 const dist = calculateDistance(VRONTADOS_CENTER.lat, VRONTADOS_CENTER.lng, place.lat, place.lng);
+
+                const sanitizedName = place.name.replace(/"/g, '&quot;');
 
                 card.innerHTML = `
                     <div class="place-number">${index + 1}</div>
@@ -1218,13 +1210,17 @@
                     <p>${place.description}</p>
                     <div class="place-distance">📍 ~${formatDistance(dist)} από το κέντρο</div>
                     <div class="card-actions">
+                        <button class="map-view-btn map-view-action" aria-label="Προβολή ${sanitizedName} στον χάρτη">
+                            📍 Στον Χάρτη
+                        </button>
                         <button class="street-view-btn" onclick="event.stopPropagation(); openStreetView(${place.lat}, ${place.lng})">
                             🏙️ Street View
                         </button>
                     </div>
                 `;
 
-                card.addEventListener('click', () => {
+                card.querySelector('.map-view-action').addEventListener('click', (event) => {
+                    event.stopPropagation();
                     // Close all info windows
                     infoWindows.forEach(iw => iw.close());
 
