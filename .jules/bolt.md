@@ -11,3 +11,7 @@ Only add entries for:
 Format: `## YYYY-MM-DD - [Title]
 **Learning:** [Insight]
 **Action:** [How to apply next time]`
+
+## 2024-05-24 - O(N) DOM Traversal Anti-Pattern for State Management
+**Learning:** Found an anti-pattern in Vrontados map where state management (toggling active states on map cards) was done by traversing all elements (`document.querySelectorAll('.class').forEach(...)`) instead of targeting the specific active element. This causes unnecessary O(N) DOM queries on every state change.
+**Action:** Replace O(N) DOM queries with targeted O(1) queries (`document.querySelector('.class.active')`) to directly access and modify the specific element whose state needs updating, improving performance.
