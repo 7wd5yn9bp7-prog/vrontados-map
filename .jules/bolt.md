@@ -11,3 +11,7 @@ Only add entries for:
 Format: `## YYYY-MM-DD - [Title]
 **Learning:** [Insight]
 **Action:** [How to apply next time]`
+
+## 2024-04-02 - Optimize DOM queries for state management
+**Learning:** Querying `document.querySelectorAll('.class')` to clear state classes iterates over all elements needlessly. Querying `document.querySelectorAll('.class.active')` is faster while safely avoiding UI regressions if multiple elements accidentally acquire the active state.
+**Action:** Always scope `querySelectorAll` specifically to the state class being removed.
