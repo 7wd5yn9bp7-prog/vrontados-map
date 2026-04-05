@@ -11,3 +11,6 @@ Only add entries for:
 Format: `## YYYY-MM-DD - [Title]
 **Learning:** [Insight]
 **Action:** [How to apply next time]`
+## 2024-03-27 - Optimize DOM state queries
+**Learning:** When clearing an active state from a list of items (like `.place-card`), selecting all items to remove the class is inefficient.
+**Action:** Use `.class.active` selector to only target and update elements that currently have the state.
