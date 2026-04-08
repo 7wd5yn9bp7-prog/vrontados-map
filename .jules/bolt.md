@@ -11,3 +11,6 @@ Only add entries for:
 Format: `## YYYY-MM-DD - [Title]
 **Learning:** [Insight]
 **Action:** [How to apply next time]`
+## 2024-04-08 - Optimize DOM Queries for State Management
+**Learning:** To safely optimize DOM queries for state management (e.g., removing 'active' classes), use `document.querySelectorAll('.class.active').forEach(...)` instead of checking every element (e.g., `document.querySelectorAll('.class').forEach(...)`). This avoids iterating through all elements and prevents UI regressions if multiple elements accidentally acquire the active state.
+**Action:** Always target specific active classes instead of generic classes when changing specific elements' class lists.
