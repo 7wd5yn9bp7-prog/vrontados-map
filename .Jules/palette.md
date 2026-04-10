@@ -1,3 +1,3 @@
 ## 2024-10-24 - Interactive Cards Accessibility
-**Learning:** The application uses `div` elements for interactive "cards" (like `.place-card`) without native button semantics.
-**Action:** When creating or modifying such cards, always enforce `role="button"`, `tabindex="0"`, `aria-label`, and `keydown` listeners for Enter/Space to ensure keyboard accessibility.
+**Learning:** The application uses `div` elements for interactive "cards" (like `.place-card`) without native button semantics. However, adding `role="button"` and making the entire container focusable creates an anti-pattern if the card contains other interactive elements (like secondary buttons), violating ARIA rules.
+**Action:** Instead of making the container focusable, add semantic interactive elements (like buttons or links) inside the container. Use `:focus-within` CSS on the container to provide visual feedback when the inner elements are focused.
