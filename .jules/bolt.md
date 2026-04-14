@@ -11,3 +11,7 @@ Only add entries for:
 Format: `## YYYY-MM-DD - [Title]
 **Learning:** [Insight]
 **Action:** [How to apply next time]`
+
+## 2024-04-14 - Optimize DOM Queries for State Management
+**Learning:** Selecting all elements of a class (e.g. `.place-card`) to remove an `active` state triggers unnecessary DOM iterations.
+**Action:** Use `.class.active` (e.g. `document.querySelectorAll('.place-card.active')`) to directly target only the elements needing state removal, improving efficiency without risking regressions from removing `active` on unrelated components.
