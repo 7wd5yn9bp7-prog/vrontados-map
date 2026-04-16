@@ -11,3 +11,7 @@ Only add entries for:
 Format: `## YYYY-MM-DD - [Title]
 **Learning:** [Insight]
 **Action:** [How to apply next time]`
+
+## 2026-04-16 - Optimize DOM queries for removing classes
+**Learning:** In state management functions that clear an 'active' state from a list of elements (like place cards), querying all elements (e.g., `document.querySelectorAll('.class')`) and removing the class from each one is inefficient.
+**Action:** Always optimize DOM queries by selecting only the elements that currently have the state (e.g., `document.querySelectorAll('.class.active')`). This reduces the number of elements processed and avoids unnecessary DOM manipulations.
