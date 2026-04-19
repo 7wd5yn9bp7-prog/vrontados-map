@@ -11,3 +11,7 @@ Only add entries for:
 Format: `## YYYY-MM-DD - [Title]
 **Learning:** [Insight]
 **Action:** [How to apply next time]`
+
+## 2026-04-19 - Efficient DOM Queries for State Management
+**Learning:** Querying all elements of a class to remove an `active` state (e.g., `document.querySelectorAll('.class')`) is inefficient as it checks every element. However, using `document.querySelector('.class.active')` can cause UI regressions if multiple elements accidentally acquire the active state.
+**Action:** Use `document.querySelectorAll('.class.active').forEach(...)` to safely and efficiently remove active classes without checking every element.
