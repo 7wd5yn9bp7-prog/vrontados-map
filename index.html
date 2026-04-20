@@ -123,6 +123,11 @@
             background: rgba(255, 255, 255, 0.2);
         }
 
+        .sidebar-toggle:focus-visible {
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(26, 115, 232, 0.4);
+        }
+
         .sidebar.collapsed .sidebar-toggle {
             position: static;
             transform: none;
@@ -349,6 +354,12 @@
             transform: translateY(-2px);
         }
 
+        .map-btn:focus-visible {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(26, 115, 232, 0.4);
+        }
+
         .map-btn i {
             font-size: 1rem;
         }
@@ -373,6 +384,11 @@
         .street-view-btn:hover {
             transform: scale(1.05);
             box-shadow: 0 4px 12px rgba(26, 115, 232, 0.4);
+        }
+
+        .street-view-btn:focus-visible {
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.5);
         }
 
         .card-actions {
@@ -510,6 +526,12 @@
             transform: scale(1.05);
         }
 
+        .map-view-btn:focus-visible {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(26, 115, 232, 0.4);
+        }
+
         /* Street View Panorama Overrides */
         .gm-iv-address {
             display: none !important;
@@ -566,6 +588,13 @@
 
         .mobile-tab-bar .tab.active {
             color: var(--primary);
+        }
+
+        .mobile-tab-bar .tab:focus-visible {
+            outline: none;
+            color: var(--primary);
+            background: rgba(26, 115, 232, 0.1);
+            border-radius: 8px;
         }
 
         .mobile-tab-bar .tab-icon {
