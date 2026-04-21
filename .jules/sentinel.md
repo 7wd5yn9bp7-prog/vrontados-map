@@ -1,0 +1,4 @@
+## 2025-04-21 - XSS Risk in Element Rendering
+**Vulnerability:** Use of innerHTML without sanitization when rendering UI components.
+**Learning:** `innerHTML` is inherently unsafe as it interprets string input as raw HTML. In `index.html`, properties like `place.name` and `place.description` are injected into DOM nodes via `innerHTML`. Although the `places` array is currently statically defined, any future update pulling these values dynamically (e.g. from an API) exposes the app to Cross-Site Scripting (XSS).
+**Prevention:** Avoid `innerHTML` for dynamic content. Instead, construct elements dynamically using `document.createElement()`, assign textual content securely with `textContent`, and construct the DOM tree via `appendChild()`. Alternatively, use safe escaping mechanisms for string interpolation if native element creation is overly verbose.
