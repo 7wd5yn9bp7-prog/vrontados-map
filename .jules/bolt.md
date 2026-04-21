@@ -11,3 +11,7 @@ Only add entries for:
 Format: `## YYYY-MM-DD - [Title]
 **Learning:** [Insight]
 **Action:** [How to apply next time]`
+
+## 2024-05-01 - DOM Query Optimization for State Classes
+**Learning:** The codebase previously updated state by querying all elements of a type (e.g., `document.querySelectorAll('.place-card')`) before modifying classes, which caused unnecessary operations on elements that didn't need changes.
+**Action:** When clearing state classes like `active`, query only the targeted elements (e.g., `document.querySelectorAll('.place-card.active')`) to safely reduce DOM operations while ensuring UI regressions don't occur if multiple elements are active.
