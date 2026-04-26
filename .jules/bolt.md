@@ -11,3 +11,6 @@ Only add entries for:
 Format: `## YYYY-MM-DD - [Title]
 **Learning:** [Insight]
 **Action:** [How to apply next time]`
+## 2024-05-18 - Optimized active class removal from DOM elements
+**Learning:** Selecting only elements with `.place-card.active` significantly reduces loop overhead compared to checking all `.place-card` elements and calling `classList.remove('active')` indiscriminately.
+**Action:** When removing state classes, always optimize queries to explicitly target only the elements possessing that state to avoid unnecessary DOM traversals.
