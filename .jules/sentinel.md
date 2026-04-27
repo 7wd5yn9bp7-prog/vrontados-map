@@ -1,0 +1,4 @@
+## 2026-04-27 - Cross-Site Scripting (XSS) via innerHTML and Maps InfoWindow
+**Vulnerability:** XSS vulnerability where unsanitized place data was being injected directly into the DOM using template literals with `.innerHTML` and Google Maps `InfoWindow` `content` properties.
+**Learning:** Even static-seeming data structures can become vectors for XSS if the data source ever changes. Third-party library configurations like `InfoWindow({ content: '...' })` also evaluate HTML strings and are vulnerable, often resulting in partial security fixes if missed.
+**Prevention:** Always use safe DOM manipulation methods like `document.createElement()` and `.textContent` for dynamic data. Explicitly translate inline HTML event handlers into programmatic event listeners (e.g., `.onclick = () => { ... }`) to preserve functionality.
