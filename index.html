@@ -1095,18 +1095,30 @@
                     animation: google.maps.Animation.DROP
                 });
 
+                const infoContent = document.createElement('div');
+                infoContent.className = 'info-window';
+
+                const title = document.createElement('h3');
+                title.textContent = place.name;
+                infoContent.appendChild(title);
+
+                const desc = document.createElement('p');
+                desc.textContent = place.description;
+                infoContent.appendChild(desc);
+
+                const actions = document.createElement('div');
+                actions.className = 'card-actions';
+
+                const svBtn = document.createElement('button');
+                svBtn.className = 'street-view-btn';
+                svBtn.textContent = '🏙️ Street View';
+                svBtn.onclick = () => openStreetView(place.lat, place.lng);
+                actions.appendChild(svBtn);
+
+                infoContent.appendChild(actions);
+
                 const infoWindow = new google.maps.InfoWindow({
-                    content: `
-                        <div class="info-window">
-                            <h3>${place.name}</h3>
-                            <p>${place.description}</p>
-                            <div class="card-actions">
-                                <button class="street-view-btn" onclick="openStreetView(${place.lat}, ${place.lng})">
-                                    🏙️ Street View
-                                </button>
-                            </div>
-                        </div>
-                    `
+                    content: infoContent
                 });
 
                 marker.addListener('click', () => {
@@ -1149,19 +1161,35 @@
 
                 const dist = calculateDistance(VRONTADOS_CENTER.lat, VRONTADOS_CENTER.lng, place.lat, place.lng);
 
-                card.innerHTML = `
-                    <h3>${place.name}</h3>
-                    <p>${place.description}</p>
-                    <div class="place-distance">📍 ~${formatDistance(dist)} από το κέντρο</div>
-                    <div class="card-actions">
-                        <button class="map-view-btn" onclick="showOnMap(${index})">
-                            📍 Δείτε στον Χάρτη
-                        </button>
-                        <button class="street-view-btn" onclick="openStreetView(${place.lat}, ${place.lng})">
-                            🏙️ Street View
-                        </button>
-                    </div>
-                `;
+                const title = document.createElement('h3');
+                title.textContent = place.name;
+                card.appendChild(title);
+
+                const desc = document.createElement('p');
+                desc.textContent = place.description;
+                card.appendChild(desc);
+
+                const distance = document.createElement('div');
+                distance.className = 'place-distance';
+                distance.textContent = `📍 ~${formatDistance(dist)} από το κέντρο`;
+                card.appendChild(distance);
+
+                const actions = document.createElement('div');
+                actions.className = 'card-actions';
+
+                const mapBtn = document.createElement('button');
+                mapBtn.className = 'map-view-btn';
+                mapBtn.textContent = '📍 Δείτε στον Χάρτη';
+                mapBtn.onclick = () => showOnMap(index);
+                actions.appendChild(mapBtn);
+
+                const svBtn = document.createElement('button');
+                svBtn.className = 'street-view-btn';
+                svBtn.textContent = '🏙️ Street View';
+                svBtn.onclick = () => openStreetView(place.lat, place.lng);
+                actions.appendChild(svBtn);
+
+                card.appendChild(actions);
                 container.appendChild(card);
             });
         }
@@ -1212,17 +1240,38 @@
 
                 const dist = calculateDistance(VRONTADOS_CENTER.lat, VRONTADOS_CENTER.lng, place.lat, place.lng);
 
-                card.innerHTML = `
-                    <div class="place-number">${index + 1}</div>
-                    <h3>${place.name}</h3>
-                    <p>${place.description}</p>
-                    <div class="place-distance">📍 ~${formatDistance(dist)} από το κέντρο</div>
-                    <div class="card-actions">
-                        <button class="street-view-btn" onclick="event.stopPropagation(); openStreetView(${place.lat}, ${place.lng})">
-                            🏙️ Street View
-                        </button>
-                    </div>
-                `;
+                card.innerHTML = '';
+                const num = document.createElement('div');
+                num.className = 'place-number';
+                num.textContent = index + 1;
+                card.appendChild(num);
+
+                const title = document.createElement('h3');
+                title.textContent = place.name;
+                card.appendChild(title);
+
+                const desc = document.createElement('p');
+                desc.textContent = place.description;
+                card.appendChild(desc);
+
+                const distance = document.createElement('div');
+                distance.className = 'place-distance';
+                distance.textContent = `📍 ~${formatDistance(dist)} από το κέντρο`;
+                card.appendChild(distance);
+
+                const actions = document.createElement('div');
+                actions.className = 'card-actions';
+
+                const svBtn = document.createElement('button');
+                svBtn.className = 'street-view-btn';
+                svBtn.textContent = '🏙️ Street View';
+                svBtn.onclick = (event) => {
+                    event.stopPropagation();
+                    openStreetView(place.lat, place.lng);
+                };
+                actions.appendChild(svBtn);
+
+                card.appendChild(actions);
 
                 card.addEventListener('click', () => {
                     // Close all info windows
@@ -1281,12 +1330,25 @@
 
         // Load Google Maps script error handler
         function handleMapError() {
-            document.getElementById('loadingOverlay').innerHTML = `
-                <div style="text-align: center; padding: 20px;">
-                    <h2 style="color: #ea4335; margin-bottom: 16px;">⚠️ Σφάλμα φόρτωσης χάρτη</h2>
-                    <p style="color: rgba(255,255,255,0.7);">Παρακαλώ ελέγξτε τη σύνδεση σας στο internet.</p>
-                </div>
-            `;
+            const overlay = document.getElementById('loadingOverlay');
+            overlay.innerHTML = '';
+
+            const container = document.createElement('div');
+            container.style.textAlign = 'center';
+            container.style.padding = '20px';
+
+            const heading = document.createElement('h2');
+            heading.style.color = '#ea4335';
+            heading.style.marginBottom = '16px';
+            heading.textContent = '⚠️ Σφάλμα φόρτωσης χάρτη';
+            container.appendChild(heading);
+
+            const text = document.createElement('p');
+            text.style.color = 'rgba(255,255,255,0.7)';
+            text.textContent = 'Παρακαλώ ελέγξτε τη σύνδεση σας στο internet.';
+            container.appendChild(text);
+
+            overlay.appendChild(container);
         }
     </script>
 
