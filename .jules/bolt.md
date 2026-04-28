@@ -11,3 +11,7 @@ Only add entries for:
 Format: `## YYYY-MM-DD - [Title]
 **Learning:** [Insight]
 **Action:** [How to apply next time]`
+## 2026-04-28 - Optimize state class removal
+
+**Learning:** Iterating over all matching elements (e.g., `.place-card`) just to remove an 'active' state class causes unnecessary DOM interactions.
+**Action:** Append the state class to the query selector (e.g., `.place-card.active`) to target and process only the elements that actually need updating.
