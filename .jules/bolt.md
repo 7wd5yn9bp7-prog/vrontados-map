@@ -11,3 +11,7 @@ Only add entries for:
 Format: `## YYYY-MM-DD - [Title]
 **Learning:** [Insight]
 **Action:** [How to apply next time]`
+
+## 2026-04-30 - Optimize DOM queries for state management
+**Learning:** Checking every element with a common class (e.g., `document.querySelectorAll('.class').forEach(...)`) to remove a state class like 'active' is inefficient.
+**Action:** Use a more specific selector (e.g., `document.querySelectorAll('.class.active').forEach(...)`) to target only the elements that actually need the state removed. This safely avoids iterating over all unaffected elements while preventing UI regressions if multiple elements accidentally acquire the active state.
