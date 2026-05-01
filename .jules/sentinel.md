@@ -1,0 +1,4 @@
+## 2024-05-24 - Insecure DOM Manipulation via innerHTML
+**Vulnerability:** XSS vulnerability through usage of `innerHTML` for dynamic content injection in mapping UI components (`InfoWindow` and custom place cards).
+**Learning:** `innerHTML` poses a significant security risk when injecting data (even if initially hardcoded), as it directly parses and executes embedded HTML/scripts. Third-party mapping APIs often permit HTML strings in configurations (like `content`), exacerbating the issue.
+**Prevention:** Consistently use programmatic DOM creation (`document.createElement` and `textContent`) or safe templating libraries instead of `innerHTML`, especially for dynamic or potentially user-controlled inputs. Event listeners must be attached programmatically (`btn.onclick = ...`) rather than through inline string definitions (`onclick="..."`).
