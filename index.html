@@ -926,7 +926,8 @@
             markers.forEach(marker => bounds.extend(marker.getPosition()));
             map.fitBounds(bounds);
             infoWindows.forEach(iw => iw.close());
-            document.querySelectorAll('.place-card').forEach(card => card.classList.remove('active'));
+            // Performance: Target only active cards instead of all place cards
+            document.querySelectorAll('.place-card.active').forEach(card => card.classList.remove('active'));
             activeMarkerIndex = null;
         }
 
@@ -1264,8 +1265,8 @@
         }
 
         function setActiveCard(index) {
-            // Remove active class from all cards
-            document.querySelectorAll('.place-card').forEach(card => {
+            // Performance: Target only active cards instead of iterating over all cards
+            document.querySelectorAll('.place-card.active').forEach(card => {
                 card.classList.remove('active');
             });
 
