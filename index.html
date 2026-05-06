@@ -343,6 +343,15 @@
             box-shadow: var(--shadow);
         }
 
+        button:focus-visible {
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(26, 115, 232, 0.4);
+        }
+
+        .map-btn:focus-visible {
+            box-shadow: 0 0 0 3px rgba(26, 115, 232, 0.4), var(--shadow);
+        }
+
         .map-btn:hover {
             background: rgba(255, 255, 255, 0.15);
             border-color: var(--primary);
