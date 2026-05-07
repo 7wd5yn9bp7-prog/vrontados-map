@@ -774,6 +774,16 @@
                 transform: rotate(360deg);
             }
         }
+
+        button:focus-visible,
+        .sidebar-toggle:focus-visible,
+        .map-btn:focus-visible,
+        .street-view-btn:focus-visible,
+        .map-view-btn:focus-visible,
+        .tab:focus-visible {
+            outline: none !important;
+            box-shadow: 0 0 0 3px rgba(26, 115, 232, 0.4), var(--shadow) !important;
+        }
     </style>
 </head>
 
