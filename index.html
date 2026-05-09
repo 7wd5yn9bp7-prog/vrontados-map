@@ -1023,10 +1023,10 @@
                 const isSatellite = map.getMapTypeId() === 'satellite';
                 if (isSatellite) {
                     map.setMapTypeId('roadmap');
-                    mapTypeToggle.innerHTML = '<span>🛰️ Δορυφόρος</span>';
+                    mapTypeToggle.querySelector('span').textContent = '🛰️ Δορυφόρος';
                 } else {
                     map.setMapTypeId('satellite');
-                    mapTypeToggle.innerHTML = '<span>🗺️ Χάρτης</span>';
+                    mapTypeToggle.querySelector('span').textContent = '🗺️ Χάρτης';
                 }
             });
 
@@ -1038,10 +1038,10 @@
                 const isGallery = !galleryView.classList.contains('hidden');
                 if (isGallery) {
                     galleryView.classList.add('hidden');
-                    viewToggle.innerHTML = '<span>🖼️ Προβολή Συλλογής</span>';
+                    viewToggle.querySelector('span').textContent = '🖼️ Προβολή Συλλογής';
                 } else {
                     galleryView.classList.remove('hidden');
-                    viewToggle.innerHTML = '<span>🗺️ Επιστροφή στον Χάρτη</span>';
+                    viewToggle.querySelector('span').textContent = '🗺️ Επιστροφή στον Χάρτη';
                     renderGalleryCards();
                 }
             });
@@ -1095,18 +1095,28 @@
                     animation: google.maps.Animation.DROP
                 });
 
+                const infoWindowContent = document.createElement('div');
+                infoWindowContent.className = 'info-window';
+
+                const title = document.createElement('h3');
+                title.textContent = place.name;
+                infoWindowContent.appendChild(title);
+
+                const desc = document.createElement('p');
+                desc.textContent = place.description;
+                infoWindowContent.appendChild(desc);
+
+                const actions = document.createElement('div');
+                actions.className = 'card-actions';
+                const btn = document.createElement('button');
+                btn.className = 'street-view-btn';
+                btn.textContent = '🏙️ Street View';
+                btn.onclick = () => openStreetView(place.lat, place.lng);
+                actions.appendChild(btn);
+                infoWindowContent.appendChild(actions);
+
                 const infoWindow = new google.maps.InfoWindow({
-                    content: `
-                        <div class="info-window">
-                            <h3>${place.name}</h3>
-                            <p>${place.description}</p>
-                            <div class="card-actions">
-                                <button class="street-view-btn" onclick="openStreetView(${place.lat}, ${place.lng})">
-                                    🏙️ Street View
-                                </button>
-                            </div>
-                        </div>
-                    `
+                    content: infoWindowContent
                 });
 
                 marker.addListener('click', () => {
@@ -1149,19 +1159,35 @@
 
                 const dist = calculateDistance(VRONTADOS_CENTER.lat, VRONTADOS_CENTER.lng, place.lat, place.lng);
 
-                card.innerHTML = `
-                    <h3>${place.name}</h3>
-                    <p>${place.description}</p>
-                    <div class="place-distance">📍 ~${formatDistance(dist)} από το κέντρο</div>
-                    <div class="card-actions">
-                        <button class="map-view-btn" onclick="showOnMap(${index})">
-                            📍 Δείτε στον Χάρτη
-                        </button>
-                        <button class="street-view-btn" onclick="openStreetView(${place.lat}, ${place.lng})">
-                            🏙️ Street View
-                        </button>
-                    </div>
-                `;
+                const title = document.createElement('h3');
+                title.textContent = place.name;
+                card.appendChild(title);
+
+                const desc = document.createElement('p');
+                desc.textContent = place.description;
+                card.appendChild(desc);
+
+                const distance = document.createElement('div');
+                distance.className = 'place-distance';
+                distance.textContent = `📍 ~${formatDistance(dist)} από το κέντρο`;
+                card.appendChild(distance);
+
+                const actions = document.createElement('div');
+                actions.className = 'card-actions';
+
+                const mapBtn = document.createElement('button');
+                mapBtn.className = 'map-view-btn';
+                mapBtn.textContent = '📍 Δείτε στον Χάρτη';
+                mapBtn.onclick = () => showOnMap(index);
+                actions.appendChild(mapBtn);
+
+                const streetBtn = document.createElement('button');
+                streetBtn.className = 'street-view-btn';
+                streetBtn.textContent = '🏙️ Street View';
+                streetBtn.onclick = () => openStreetView(place.lat, place.lng);
+                actions.appendChild(streetBtn);
+
+                card.appendChild(actions);
                 container.appendChild(card);
             });
         }
@@ -1172,7 +1198,7 @@
 
             // Hide gallery
             galleryView.classList.add('hidden');
-            viewToggle.innerHTML = '<span>🖼️ Προβολή Συλλογής</span>';
+            viewToggle.querySelector('span').textContent = '🖼️ Προβολή Συλλογής';
 
             // Focus on marker
             infoWindows.forEach(iw => iw.close());
@@ -1212,17 +1238,35 @@
 
                 const dist = calculateDistance(VRONTADOS_CENTER.lat, VRONTADOS_CENTER.lng, place.lat, place.lng);
 
-                card.innerHTML = `
-                    <div class="place-number">${index + 1}</div>
-                    <h3>${place.name}</h3>
-                    <p>${place.description}</p>
-                    <div class="place-distance">📍 ~${formatDistance(dist)} από το κέντρο</div>
-                    <div class="card-actions">
-                        <button class="street-view-btn" onclick="event.stopPropagation(); openStreetView(${place.lat}, ${place.lng})">
-                            🏙️ Street View
-                        </button>
-                    </div>
-                `;
+                const number = document.createElement('div');
+                number.className = 'place-number';
+                number.textContent = index + 1;
+                card.appendChild(number);
+
+                const title = document.createElement('h3');
+                title.textContent = place.name;
+                card.appendChild(title);
+
+                const desc = document.createElement('p');
+                desc.textContent = place.description;
+                card.appendChild(desc);
+
+                const distance = document.createElement('div');
+                distance.className = 'place-distance';
+                distance.textContent = `📍 ~${formatDistance(dist)} από το κέντρο`;
+                card.appendChild(distance);
+
+                const actions = document.createElement('div');
+                actions.className = 'card-actions';
+                const btn = document.createElement('button');
+                btn.className = 'street-view-btn';
+                btn.textContent = '🏙️ Street View';
+                btn.onclick = (event) => {
+                    event.stopPropagation();
+                    openStreetView(place.lat, place.lng);
+                };
+                actions.appendChild(btn);
+                card.appendChild(actions);
 
                 card.addEventListener('click', () => {
                     // Close all info windows
@@ -1281,12 +1325,25 @@
 
         // Load Google Maps script error handler
         function handleMapError() {
-            document.getElementById('loadingOverlay').innerHTML = `
-                <div style="text-align: center; padding: 20px;">
-                    <h2 style="color: #ea4335; margin-bottom: 16px;">⚠️ Σφάλμα φόρτωσης χάρτη</h2>
-                    <p style="color: rgba(255,255,255,0.7);">Παρακαλώ ελέγξτε τη σύνδεση σας στο internet.</p>
-                </div>
-            `;
+            const overlay = document.getElementById('loadingOverlay');
+            overlay.innerHTML = '';
+
+            const container = document.createElement('div');
+            container.style.textAlign = 'center';
+            container.style.padding = '20px';
+
+            const heading = document.createElement('h2');
+            heading.style.color = '#ea4335';
+            heading.style.marginBottom = '16px';
+            heading.textContent = '⚠️ Σφάλμα φόρτωσης χάρτη';
+            container.appendChild(heading);
+
+            const text = document.createElement('p');
+            text.style.color = 'rgba(255,255,255,0.7)';
+            text.textContent = 'Παρακαλώ ελέγξτε τη σύνδεση σας στο internet.';
+            container.appendChild(text);
+
+            overlay.appendChild(container);
         }
     </script>
 
