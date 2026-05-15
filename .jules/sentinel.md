@@ -1,0 +1,4 @@
+## 2025-05-15 - Prevent DOM-based XSS by removing unsafe innerHTML usage
+**Vulnerability:** The application was dynamically rendering place descriptions into the DOM using `innerHTML`, which exposed it to Cross-Site Scripting (XSS) if the data source was ever populated with untrusted user input. This pattern was used in gallery cards, place cards, and the Google Maps `InfoWindow`.
+**Learning:** Using `innerHTML` for dynamic data—even if current data seems trusted—creates a latent vulnerability. Framework-less Vanilla JS setups are particularly susceptible if developers resort to string templating for DOM construction.
+**Prevention:** Always use safe DOM manipulation methods like `document.createElement()`, `textContent`, and `append()` for creating dynamic UI components. For inline event handlers inside templated strings, refactor them into proper programmatic event listeners (e.g., `element.onclick = ...`).
