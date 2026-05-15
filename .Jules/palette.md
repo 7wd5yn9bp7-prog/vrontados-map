@@ -1,3 +1,3 @@
-## 2024-10-24 - Interactive Cards Accessibility
-**Learning:** The application uses `div` elements for interactive "cards" (like `.place-card`) without native button semantics.
-**Action:** When creating or modifying such cards, always enforce `role="button"`, `tabindex="0"`, `aria-label`, and `keydown` listeners for Enter/Space to ensure keyboard accessibility.
+## 2024-05-15 - Missing Focus Visible on Buttons
+**Learning:** Found multiple custom buttons (`.map-btn`, `.street-view-btn`, etc.) lacking explicit keyboard focus indicators (`:focus-visible`), which makes keyboard navigation difficult. Adding a global `button:focus-visible` rule using the established `box-shadow` design pattern ensures all current and future buttons are accessible.
+**Action:** Always verify that interactive custom components have explicit `:focus-visible` styles that match the app's design system when relying on generic semantic elements.
