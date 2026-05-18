@@ -1,0 +1,4 @@
+## 2024-05-24 - Prevent DOM-based XSS with document.createElement
+**Vulnerability:** Insecure use of `innerHTML` when interpolating dynamic data into place cards, gallery cards, and InfoWindow content.
+**Learning:** Even if data is currently hardcoded or trusted, using `innerHTML` introduces a DOM XSS vulnerability if the data source ever changes (e.g., fetched from an API). Third-party library configurations, like Google Maps InfoWindow, also need to be secured since they interpret HTML strings.
+**Prevention:** Always use secure DOM manipulation methods (`document.createElement` and `textContent`) or safe templating libraries instead of `innerHTML` when rendering dynamic content. Ensure to explicitly translate any inline HTML event handlers (e.g., `onclick="..."`) into programmatic JavaScript event listeners.
