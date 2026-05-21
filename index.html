@@ -1264,8 +1264,9 @@
         }
 
         function setActiveCard(index) {
-            // Remove active class from all cards
-            document.querySelectorAll('.place-card').forEach(card => {
+            // Remove active class from currently active cards
+            // Performance: Target only elements that require mutation to avoid unnecessary NodeList iteration
+            document.querySelectorAll('.place-card.active').forEach(card => {
                 card.classList.remove('active');
             });
 
