@@ -11,3 +11,6 @@ Only add entries for:
 Format: `## YYYY-MM-DD - [Title]
 **Learning:** [Insight]
 **Action:** [How to apply next time]`
+## 2026-05-28 - Optimize DOM queries for active states
+**Learning:** Using `querySelectorAll` to reset UI states across all elements (like removing an 'active' class from all cards) is an O(n) operation that forces unnecessary style recalculations.
+**Action:** Always utilize state variables (like `activeIndex`) to directly target and update only the previously active element in O(1) time.
