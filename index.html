@@ -839,6 +839,14 @@
     </div>
 
     <script>
+        // Security: Helper function to mitigate XSS vulnerabilities by escaping dynamic content
+        function escapeHTML(str) {
+            if (str === null || str === undefined) return '';
+            const div = document.createElement('div');
+            div.textContent = str;
+            return div.innerHTML;
+        }
+
         // Places data with coordinates (verified via web search)
         const places = [
             {
@@ -1098,8 +1106,8 @@
                 const infoWindow = new google.maps.InfoWindow({
                     content: `
                         <div class="info-window">
-                            <h3>${place.name}</h3>
-                            <p>${place.description}</p>
+                            <h3>${escapeHTML(place.name)}</h3>
+                            <p>${escapeHTML(place.description)}</p>
                             <div class="card-actions">
                                 <button class="street-view-btn" onclick="openStreetView(${place.lat}, ${place.lng})">
                                     🏙️ Street View
@@ -1149,9 +1157,10 @@
 
                 const dist = calculateDistance(VRONTADOS_CENTER.lat, VRONTADOS_CENTER.lng, place.lat, place.lng);
 
+                // Security: Use escapeHTML to prevent XSS when rendering dynamic place data
                 card.innerHTML = `
-                    <h3>${place.name}</h3>
-                    <p>${place.description}</p>
+                    <h3>${escapeHTML(place.name)}</h3>
+                    <p>${escapeHTML(place.description)}</p>
                     <div class="place-distance">📍 ~${formatDistance(dist)} από το κέντρο</div>
                     <div class="card-actions">
                         <button class="map-view-btn" onclick="showOnMap(${index})">
@@ -1212,10 +1221,11 @@
 
                 const dist = calculateDistance(VRONTADOS_CENTER.lat, VRONTADOS_CENTER.lng, place.lat, place.lng);
 
+                // Security: Use escapeHTML to prevent XSS when rendering dynamic place data
                 card.innerHTML = `
                     <div class="place-number">${index + 1}</div>
-                    <h3>${place.name}</h3>
-                    <p>${place.description}</p>
+                    <h3>${escapeHTML(place.name)}</h3>
+                    <p>${escapeHTML(place.description)}</p>
                     <div class="place-distance">📍 ~${formatDistance(dist)} από το κέντρο</div>
                     <div class="card-actions">
                         <button class="street-view-btn" onclick="event.stopPropagation(); openStreetView(${place.lat}, ${place.lng})">
