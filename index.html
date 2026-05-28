@@ -1264,10 +1264,13 @@
         }
 
         function setActiveCard(index) {
-            // Remove active class from all cards
-            document.querySelectorAll('.place-card').forEach(card => {
-                card.classList.remove('active');
-            });
+            // Performance: Replace O(n) DOM query with O(1) state tracking
+            if (activeMarkerIndex !== null && activeMarkerIndex !== index) {
+                const prevCard = document.getElementById(`place-${activeMarkerIndex}`);
+                if (prevCard) {
+                    prevCard.classList.remove('active');
+                }
+            }
 
             // Add active class to selected card
             const activeCard = document.getElementById(`place-${index}`);
