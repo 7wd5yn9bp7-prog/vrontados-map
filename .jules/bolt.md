@@ -11,3 +11,6 @@ Only add entries for:
 Format: `## YYYY-MM-DD - [Title]
 **Learning:** [Insight]
 **Action:** [How to apply next time]`
+## 2026-05-29 - DOM Insertion Optimization
+**Learning:** Appending DOM nodes individually inside loops causes multiple browser reflows and repaints, severely degrading performance.
+**Action:** Use `DocumentFragment` to batch DOM insertions outside the loop.
