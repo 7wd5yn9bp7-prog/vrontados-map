@@ -37,6 +37,14 @@
             box-sizing: border-box;
         }
 
+        /* Accessibility: Clear focus styles for keyboard navigation */
+        button:focus-visible,
+        a:focus-visible,
+        [role="button"]:focus-visible {
+            outline: 2px solid var(--primary);
+            outline-offset: 2px;
+        }
+
         body {
             font-family: 'Inter', sans-serif;
             background: var(--background);
