@@ -11,3 +11,6 @@ Only add entries for:
 Format: `## YYYY-MM-DD - [Title]
 **Learning:** [Insight]
 **Action:** [How to apply next time]`
+## 2026-05-30 - Pre-calculate values and batch DOM operations
+**Learning:** Redundant calculations (like Haversine distance) inside loops during rendering and individual DOM insertions (`appendChild`) cause performance bottlenecks through multiple reflows and repaints.
+**Action:** Use a `DocumentFragment` to batch DOM append operations and pre-calculate invariant data before rendering loops to improve performance.
