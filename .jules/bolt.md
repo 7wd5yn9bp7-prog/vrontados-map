@@ -11,3 +11,6 @@ Only add entries for:
 Format: `## YYYY-MM-DD - [Title]
 **Learning:** [Insight]
 **Action:** [How to apply next time]`
+## 2026-05-31 - O(1) DOM Queries
+**Learning:** Avoid `O(N)` queries like `document.querySelectorAll('.class').forEach(...)` when the previous state is known and an `O(1)` query using `document.getElementById` can target the exact previously active element.
+**Action:** Track previous state variables (like `activeMarkerIndex`) to optimize class removal toggles rather than querying the entire DOM.
