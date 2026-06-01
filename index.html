@@ -926,7 +926,14 @@
             markers.forEach(marker => bounds.extend(marker.getPosition()));
             map.fitBounds(bounds);
             infoWindows.forEach(iw => iw.close());
-            document.querySelectorAll('.place-card').forEach(card => card.classList.remove('active'));
+
+            // Performance: Replace O(N) DOM query with O(1) state lookup
+            if (activeMarkerIndex !== null) {
+                const prevActiveCard = document.getElementById(`place-${activeMarkerIndex}`);
+                if (prevActiveCard) {
+                    prevActiveCard.classList.remove('active');
+                }
+            }
             activeMarkerIndex = null;
         }
 
@@ -1142,6 +1149,8 @@
             const container = document.getElementById('galleryGrid');
             if (container.children.length > 0) return; // Already rendered
 
+            const fragment = document.createDocumentFragment();
+
             places.forEach((place, index) => {
                 const card = document.createElement('div');
                 card.className = 'gallery-card';
@@ -1162,8 +1171,10 @@
                         </button>
                     </div>
                 `;
-                container.appendChild(card);
+                fragment.appendChild(card);
             });
+
+            container.appendChild(fragment);
         }
 
         function showOnMap(index) {
@@ -1190,6 +1201,7 @@
 
         function renderPlaceCards() {
             const container = document.getElementById('placesList');
+            const fragment = document.createDocumentFragment();
 
             places.forEach((place, index) => {
                 const card = document.createElement('div');
@@ -1253,8 +1265,10 @@
                     }
                 });
 
-                container.appendChild(card);
+                fragment.appendChild(card);
             });
+
+            container.appendChild(fragment);
         }
 
         function openStreetView(lat, lng) {
@@ -1265,9 +1279,13 @@
 
         function setActiveCard(index) {
             // Remove active class from all cards
-            document.querySelectorAll('.place-card').forEach(card => {
-                card.classList.remove('active');
-            });
+            // Performance: Replace O(N) DOM query with O(1) state lookup
+            if (activeMarkerIndex !== null) {
+                const prevActiveCard = document.getElementById(`place-${activeMarkerIndex}`);
+                if (prevActiveCard) {
+                    prevActiveCard.classList.remove('active');
+                }
+            }
 
             // Add active class to selected card
             const activeCard = document.getElementById(`place-${index}`);
