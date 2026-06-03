@@ -9,4 +9,7 @@ COPY nginx.conf /etc/nginx/nginx.conf
 # Expose port 8080 (Cloud Run default)
 EXPOSE 8080
 
-CMD ["nginx", "-g", "daemon off;"]
+COPY start.sh /start.sh
+RUN chmod +x /start.sh
+
+CMD ["/start.sh"]
