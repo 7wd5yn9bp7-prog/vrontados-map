@@ -46,9 +46,9 @@ Then open `http://localhost:8080` in your browser.
    ```bash
    docker build -t vrontados-map .
    ```
-2. Run the container:
+2. Run the container (replace YOUR_API_KEY with your actual Google Maps API key):
    ```bash
-   docker run -p 8080:8080 vrontados-map
+   docker run -p 8080:8080 -e GOOGLE_MAPS_API_KEY=YOUR_API_KEY vrontados-map
    ```
 Access the application at `http://localhost:8080`.
 
@@ -63,6 +63,7 @@ This project is configured for easy deployment to Google Cloud Run.
 gcloud run deploy vrontados-map \
   --source . \
   --region europe-west1 \
+  --set-env-vars="GOOGLE_MAPS_API_KEY=YOUR_API_KEY" \
   --allow-unauthenticated
 ```
 
@@ -73,6 +74,7 @@ Connect your GitHub repository to Cloud Run for automated builds and deployments
 
 - `index.html`: Main application file (HTML/CSS/JS).
 - `nginx.conf`: Nginx configuration for serving the app and handling compression.
+- `start.sh`: Shell script to inject environment variables at runtime.
 - `Dockerfile`: Instructions for building the Docker image.
 - `README.md`: Documentation (you are here).
 
