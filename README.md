@@ -36,6 +36,7 @@ This project is a web-based interactive map designed to help visitors explore th
 ### Local Development
 
 #### Using Python (Quick Start)
+Before running, replace `__MAPS_API_KEY__` in `index.html` with your actual Google Maps API key.
 ```bash
 python3 -m http.server 8080
 ```
@@ -46,9 +47,9 @@ Then open `http://localhost:8080` in your browser.
    ```bash
    docker build -t vrontados-map .
    ```
-2. Run the container:
+2. Run the container (injecting the API key):
    ```bash
-   docker run -p 8080:8080 vrontados-map
+   docker run -p 8080:8080 -e MAPS_API_KEY=your_api_key_here vrontados-map
    ```
 Access the application at `http://localhost:8080`.
 

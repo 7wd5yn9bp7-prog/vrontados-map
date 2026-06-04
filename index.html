@@ -1291,8 +1291,9 @@
     </script>
 
     <!-- Google Maps API -->
+    <!-- Security: API key injected dynamically to prevent hardcoded secret exposure -->
     <script async defer
-        src="https://maps.googleapis.com/maps/api/js?key=AIzaSyDp2IT1eDBenf32sx9wK9itoLgN6JjEHBw&callback=initMap"
+        src="https://maps.googleapis.com/maps/api/js?key=__MAPS_API_KEY__&callback=initMap"
         onerror="handleMapError()">
         </script>
 </body>
