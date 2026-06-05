@@ -11,3 +11,6 @@ Only add entries for:
 Format: `## YYYY-MM-DD - [Title]
 **Learning:** [Insight]
 **Action:** [How to apply next time]`
+## 2024-12-08 - Optimize UI State Lookup
+**Learning:** In frontend performance, clearing "active" classes on UI elements using `document.querySelectorAll('.item').forEach(...)` creates an O(N) operation that iterates over all items. For lists (like places on a map), this operation scales poorly and forces unnecessary browser repaints/style recalculations for unchanged elements.
+**Action:** Replace O(N) global iterations with O(1) targeted lookups using `document.querySelector('.item.active')`. This immediately isolates the single element that needs modification and scales perfectly regardless of the list size.
