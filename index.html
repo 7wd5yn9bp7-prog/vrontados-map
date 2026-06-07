@@ -1291,8 +1291,9 @@
     </script>
 
     <!-- Google Maps API -->
+    <!-- Security: The __GOOGLE_MAPS_API_KEY__ placeholder will be replaced with the actual key at runtime by Docker entrypoint to prevent hardcoded secrets -->
     <script async defer
-        src="https://maps.googleapis.com/maps/api/js?key=AIzaSyDp2IT1eDBenf32sx9wK9itoLgN6JjEHBw&callback=initMap"
+        src="https://maps.googleapis.com/maps/api/js?key=__GOOGLE_MAPS_API_KEY__&callback=initMap"
         onerror="handleMapError()">
         </script>
 </body>
