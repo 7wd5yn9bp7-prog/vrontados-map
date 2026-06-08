@@ -31,6 +31,18 @@
             --sidebar-width: 400px;
         }
 
+        /* Global focus styles for interactive elements */
+        button:focus-visible,
+        [role="button"]:focus-visible,
+        a:focus-visible {
+            outline: 2px solid var(--text-primary);
+            outline-offset: 2px;
+        }
+
+        .place-card:focus-visible {
+            outline: none !important;
+        }
+
         * {
             margin: 0;
             padding: 0;
