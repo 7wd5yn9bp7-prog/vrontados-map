@@ -1,0 +1,5 @@
+#!/bin/sh
+if [ -n "$GOOGLE_MAPS_API_KEY" ]; then
+    sed -i "s/YOUR_GOOGLE_MAPS_API_KEY/$GOOGLE_MAPS_API_KEY/g" /usr/share/nginx/html/index.html
+fi
+exec nginx -g "daemon off;"
