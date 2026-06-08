@@ -11,3 +11,7 @@ Only add entries for:
 Format: `## YYYY-MM-DD - [Title]
 **Learning:** [Insight]
 **Action:** [How to apply next time]`
+## 2024-05-24 - Optimize O(N) DOM queries for state lookup
+
+**Learning:** When managing UI state like removing an "active" class across a large list of elements (e.g., place cards), `document.querySelectorAll('.class').forEach(...)` performs an O(N) operation evaluating every matching element in the DOM. In this app, only one element is ever active at a time, making this full traversal a significant and unnecessary bottleneck.
+**Action:** Replace `document.querySelectorAll('.active').forEach(...)` with `document.querySelector('.active')` followed by a null check and class removal. This reduces the state cleanup to an O(1) operation by finding and updating only the specific element that holds the active state.
