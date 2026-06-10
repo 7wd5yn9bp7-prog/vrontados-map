@@ -11,3 +11,7 @@ Only add entries for:
 Format: `## YYYY-MM-DD - [Title]
 **Learning:** [Insight]
 **Action:** [How to apply next time]`
+
+## 2026-06-10 - [Optimize DOM Node Iteration for Active State Management]
+**Learning:** In frontend applications that toggle a single "active" state among many sibling elements, using `document.querySelectorAll` to iterate over every node just to remove an 'active' class from potentially one element is an O(N) operation that scales poorly with the number of nodes.
+**Action:** When optimizing UI state management (such as removing 'active' classes from elements), prefer direct, targeted DOM queries (e.g., `document.querySelector('.active')`) over introducing fragile external index tracking variables, which can lead to visual desynchronization bugs if the state becomes out of sync.
