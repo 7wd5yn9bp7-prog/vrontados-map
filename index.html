@@ -50,6 +50,22 @@
             height: 100vh;
         }
 
+        /* Accessibility: Global focus styles */
+        button:focus-visible,
+        a:focus-visible,
+        input:focus-visible,
+        textarea:focus-visible,
+        [role="button"]:focus-visible {
+            outline: 2px solid var(--primary);
+            outline-offset: 2px;
+        }
+
+        /* Override default outline on elements with custom focus */
+        .place-card:focus-visible,
+        .gallery-card:focus-within {
+            outline: none !important;
+        }
+
         /* Sidebar */
         .sidebar {
             width: var(--sidebar-width);
