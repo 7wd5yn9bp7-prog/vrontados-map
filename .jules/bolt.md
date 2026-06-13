@@ -11,3 +11,7 @@ Only add entries for:
 Format: `## YYYY-MM-DD - [Title]
 **Learning:** [Insight]
 **Action:** [How to apply next time]`
+
+## 2026-06-13 - Optimize UI State Management
+**Learning:** O(N) DOM queries (like `querySelectorAll('.class').forEach(...)`) to clear active states in lists are inefficient when only one element is active at a time. This represents a linear time complexity operation for what should be constant time.
+**Action:** Replace `querySelectorAll('.class').forEach` with `document.querySelector('.class.active')` to achieve an O(1) state lookup, which avoids unnecessary iterations over the entire collection of DOM nodes.
