@@ -11,3 +11,7 @@ Only add entries for:
 Format: `## YYYY-MM-DD - [Title]
 **Learning:** [Insight]
 **Action:** [How to apply next time]`
+
+## 2026-06-16 - Optimize DOM state queries
+**Learning:** In frontend performance, using `querySelectorAll` with a `forEach` loop over an entire NodeList (O(N) operation) just to toggle state on a single active element is inefficient.
+**Action:** Replace full DOM iterations with targeted O(1) queries like `querySelector('.active')` when removing 'active' state classes.
