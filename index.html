@@ -774,6 +774,18 @@
                 transform: rotate(360deg);
             }
         }
+
+        /* Global Focus Styles */
+        *:focus-visible {
+            outline: 2px solid var(--primary);
+            outline-offset: 2px;
+        }
+
+        /* Adjust custom focus elements */
+        .place-card:focus-visible,
+        .gallery-card:focus-within {
+            outline: none !important;
+        }
     </style>
 </head>
 
