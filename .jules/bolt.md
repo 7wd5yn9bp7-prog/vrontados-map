@@ -11,3 +11,7 @@ Only add entries for:
 Format: `## YYYY-MM-DD - [Title]
 **Learning:** [Insight]
 **Action:** [How to apply next time]`
+
+## 2026-06-17 - Optimize UI state management DOM queries
+**Learning:** When optimizing UI state management (such as removing 'active' classes from elements), replacing O(N) full DOM iterations (like `querySelectorAll('.class').forEach(...)`) with targeted O(1) DOM queries (like `document.querySelector('.active')`) significantly improves efficiency, especially in lists that grow over time.
+**Action:** Always prefer direct `querySelector` for removing state classes from previously active single elements instead of iterating over all possible target elements.
