@@ -11,3 +11,6 @@ Only add entries for:
 Format: `## YYYY-MM-DD - [Title]
 **Learning:** [Insight]
 **Action:** [How to apply next time]`
+## 2026-06-20 - DOM Iteration vs Targeted Queries
+**Learning:** In frontend performance, when toggling state classes (like 'active'), repeatedly running `querySelectorAll('.class').forEach(...)` creates unnecessary O(N) DOM iterations that scale poorly as the number of elements grows.
+**Action:** Always prefer targeted O(1) queries like `document.querySelector('.class.active')` to pinpoint the specific element holding the state instead of iterating through the entire collection.
