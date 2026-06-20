@@ -1,0 +1,4 @@
+## 2026-06-20 - Securing Hardcoded API Keys in Static Nginx Apps
+**Vulnerability:** A hardcoded Google Maps API key was found in `index.html`. This exposes the key to anyone viewing the source code, potentially leading to unauthorized usage and quota exhaustion.
+**Learning:** For static HTML/JS applications served via Nginx without a backend server, environment variables cannot be directly interpolated into HTML files natively. Using a Docker entrypoint script that runs `sed` allows dynamic injection of environment variables into static files at runtime before the server starts.
+**Prevention:** Avoid committing API keys to source control. Use placeholders in static files and replace them with environment variables using a Docker entrypoint script (e.g., `sed -i "s/PLACEHOLDER/$API_KEY/g"`) before starting the Nginx server.
