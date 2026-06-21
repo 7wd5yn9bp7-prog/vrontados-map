@@ -11,3 +11,7 @@ Only add entries for:
 Format: `## YYYY-MM-DD - [Title]
 **Learning:** [Insight]
 **Action:** [How to apply next time]`
+
+## 2026-06-21 - Optimize active class removal
+**Learning:** When managing UI states like 'active' classes, iterating over all possible elements (O(N) operations using querySelectorAll) is inefficient.
+**Action:** Always prefer direct, targeted O(1) DOM queries (like querySelector('.active')) to find and update only the element that currently holds the state.
