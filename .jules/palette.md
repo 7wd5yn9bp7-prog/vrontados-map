@@ -1,0 +1,3 @@
+## 2026-06-22 - Added Global Keyboard Focus Visible Styles
+**Learning:** Many interactive elements like icon-only buttons (`.sidebar-toggle`), map control buttons (`.map-btn`), tab buttons (`.tab`), and action buttons (`.street-view-btn`) in the map interface lacked clear visual focus indicators during keyboard navigation, making the app difficult to use for keyboard-only users.
+**Action:** Implemented a global `button:focus-visible` CSS rule in `index.html` with an `outline: none !important` and a clear `box-shadow` matching the primary theme color. This ensures that all buttons consistently display a prominent focus ring when navigated via keyboard without affecting mouse users, significantly improving overall accessibility.
