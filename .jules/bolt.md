@@ -11,3 +11,7 @@ Only add entries for:
 Format: `## YYYY-MM-DD - [Title]
 **Learning:** [Insight]
 **Action:** [How to apply next time]`
+
+## 2026-06-23 - Optimized active state DOM queries
+**Learning:** Using `querySelectorAll` and iterating through all items to remove an `active` class scales linearly (O(n)) with the number of items and involves unnecessary DOM access.
+**Action:** Use `querySelector('.active')` to target only the currently active element (O(1) equivalent) before applying state changes.
