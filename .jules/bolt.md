@@ -11,3 +11,7 @@ Only add entries for:
 Format: `## YYYY-MM-DD - [Title]
 **Learning:** [Insight]
 **Action:** [How to apply next time]`
+
+## 2026-06-24 - Optimize DOM queries for mutually exclusive classes
+**Learning:** Using `document.querySelectorAll('.class').forEach(...)` to clear an 'active' state from all elements before setting a new one is an O(N) operation. When only a single element can hold the class at a time, this iterates over many unchanged DOM nodes unnecessarily.
+**Action:** Prefer direct, targeted O(1) DOM queries like `document.querySelector('.class.active')` to find and update only the specific element whose state needs changing.
