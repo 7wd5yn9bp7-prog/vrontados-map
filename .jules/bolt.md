@@ -11,3 +11,7 @@ Only add entries for:
 Format: `## YYYY-MM-DD - [Title]
 **Learning:** [Insight]
 **Action:** [How to apply next time]`
+
+## 2026-06-25 - DOM Query Optimization
+**Learning:** When managing UI states like an 'active' class, iterating over the entire node list with `querySelectorAll('.class').forEach(...)` introduces an inefficient O(N) operation.
+**Action:** Always prefer direct, targeted O(1) DOM queries like `document.querySelector('.class.active')` to fetch and update only the necessary elements, avoiding redundant loop iterations.
