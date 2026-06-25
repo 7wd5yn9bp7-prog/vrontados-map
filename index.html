@@ -178,8 +178,14 @@
             border-color: var(--primary);
         }
 
+        /* Global Focus Styles for Accessibility */
+        :focus-visible {
+            outline: 2px solid var(--primary);
+            outline-offset: 2px;
+        }
+
         .place-card:focus-visible {
-            outline: none;
+            outline: none !important;
             border-color: var(--primary);
             box-shadow: 0 0 0 3px rgba(26, 115, 232, 0.4);
             transform: translateY(-4px);
@@ -459,6 +465,7 @@
         }
 
         .gallery-card:focus-within {
+            outline: none !important;
             border-color: var(--primary);
             box-shadow: 0 0 0 3px rgba(26, 115, 232, 0.3);
         }
