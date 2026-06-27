@@ -11,3 +11,6 @@ Only add entries for:
 Format: `## YYYY-MM-DD - [Title]
 **Learning:** [Insight]
 **Action:** [How to apply next time]`
+## 2026-06-27 - Optimize DOM queries for UI state management
+**Learning:** Using `querySelectorAll('.class').forEach(...)` to reset UI state is an O(N) operation and inefficient when only one element is expected to have the class.
+**Action:** Prefer direct, targeted O(1) DOM queries like `document.querySelector('.active')` to optimize UI state management.
