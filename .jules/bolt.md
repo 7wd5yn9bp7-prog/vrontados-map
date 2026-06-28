@@ -11,3 +11,7 @@ Only add entries for:
 Format: `## YYYY-MM-DD - [Title]
 **Learning:** [Insight]
 **Action:** [How to apply next time]`
+
+## 2026-06-28 - Targeted O(1) DOM Queries vs O(N) Iterations
+**Learning:** When managing active states in lists or card components (like removing an 'active' class), using `document.querySelectorAll('.class').forEach(...)` iterates over every element (O(N)), which scales poorly as the list grows.
+**Action:** Always prefer a targeted O(1) query like `document.querySelector('.class.active')` to find and modify only the currently active element.
