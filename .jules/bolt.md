@@ -11,3 +11,7 @@ Only add entries for:
 Format: `## YYYY-MM-DD - [Title]
 **Learning:** [Insight]
 **Action:** [How to apply next time]`
+
+## 2026-06-29 - DOM Optimization: State Queries
+**Learning:** When managing UI state (e.g., clearing 'active' classes), iterating over all elements using O(N) `document.querySelectorAll('.class').forEach(...)` is inefficient and causes unnecessary DOM reads.
+**Action:** Always prefer direct, targeted O(1) queries using `document.querySelector('.class.active')?.classList.remove('active')` to surgically update only the element that needs changing.
