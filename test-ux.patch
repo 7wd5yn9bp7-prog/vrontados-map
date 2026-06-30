@@ -1,0 +1,29 @@
+--- index.html
++++ index.html
+@@ -1141,6 +1141,11 @@
+             places.forEach((place, index) => {
+                 const card = document.createElement('div');
+                 card.className = 'gallery-card';
++                // Accessibility for gallery card
++                card.setAttribute('role', 'button');
++                card.setAttribute('tabindex', '0');
++                card.setAttribute('aria-label', `Προβολή ${place.name}`);
++
+                 card.style.animationDelay = `${index * 0.07}s`;
+
+                 const dist = calculateDistance(VRONTADOS_CENTER.lat, VRONTADOS_CENTER.lng, place.lat, place.lng);
+@@ -1164,6 +1169,14 @@
+                         </button>
+                     </div>
+                 `;
++
++                // Keyboard support for gallery card
++                card.addEventListener('keydown', (e) => {
++                    if (e.key === 'Enter' || e.key === ' ') {
++                        e.preventDefault();
++                        showOnMap(index);
++                    }
++                });
+                 container.appendChild(card);
+             });
+         }
