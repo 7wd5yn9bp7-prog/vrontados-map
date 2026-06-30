@@ -463,6 +463,13 @@
             box-shadow: 0 0 0 3px rgba(26, 115, 232, 0.3);
         }
 
+        .gallery-card:focus-visible {
+            outline: none !important;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(26, 115, 232, 0.4);
+            transform: translateY(-8px);
+        }
+
         .gallery-card h3 {
             font-size: 1.25rem;
             font-weight: 700;
@@ -1145,6 +1152,12 @@
             places.forEach((place, index) => {
                 const card = document.createElement('div');
                 card.className = 'gallery-card';
+
+                // Accessibility
+                card.setAttribute('role', 'button');
+                card.setAttribute('tabindex', '0');
+                card.setAttribute('aria-label', `Προβολή ${place.name}`);
+
                 card.style.animationDelay = `${index * 0.07}s`;
 
                 const dist = calculateDistance(VRONTADOS_CENTER.lat, VRONTADOS_CENTER.lng, place.lat, place.lng);
@@ -1162,6 +1175,15 @@
                         </button>
                     </div>
                 `;
+
+                // Keyboard support
+                card.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        showOnMap(index);
+                    }
+                });
+
                 container.appendChild(card);
             });
         }

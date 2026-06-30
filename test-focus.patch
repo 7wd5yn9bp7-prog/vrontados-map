@@ -1,0 +1,16 @@
+--- index.html
++++ index.html
+@@ -462,6 +462,13 @@
+             box-shadow: 0 0 0 3px rgba(26, 115, 232, 0.3);
+         }
+
++        .gallery-card:focus-visible {
++            outline: none !important;
++            border-color: var(--primary);
++            box-shadow: 0 0 0 3px rgba(26, 115, 232, 0.4);
++            transform: translateY(-8px);
++        }
++
+         .gallery-card h3 {
+             font-size: 1.25rem;
+             font-weight: 700;
