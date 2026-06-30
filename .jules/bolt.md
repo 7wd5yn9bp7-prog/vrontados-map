@@ -11,3 +11,7 @@ Only add entries for:
 Format: `## YYYY-MM-DD - [Title]
 **Learning:** [Insight]
 **Action:** [How to apply next time]`
+
+## 2026-06-30 - DOM Iteration Optimization
+**Learning:** Frequent UI interactions (like clicking markers) that iterate over all `.place-card` elements with `querySelectorAll(...).forEach` to update state cause unnecessary layout thrashing and CPU overhead.
+**Action:** When updating exclusive UI states (like 'active' classes), target the specific active element directly using `.querySelector('.active')` to turn O(N) DOM operations into O(1).
