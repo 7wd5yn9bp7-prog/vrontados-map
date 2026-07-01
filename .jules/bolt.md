@@ -11,3 +11,6 @@ Only add entries for:
 Format: `## YYYY-MM-DD - [Title]
 **Learning:** [Insight]
 **Action:** [How to apply next time]`
+## 2026-07-01 - Optimize DOM insertions with DocumentFragment
+**Learning:** Frequent DOM insertions in loops (like appending elements directly to a container in a `forEach` loop) cause multiple reflows and repaints, which can degrade performance, especially on mobile devices or with many items.
+**Action:** Always batch DOM insertions using `document.createDocumentFragment()` when adding multiple elements at once. Append all elements to the fragment first, and then append the fragment to the DOM in a single operation.
