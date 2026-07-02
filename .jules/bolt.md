@@ -11,3 +11,7 @@ Only add entries for:
 Format: `## YYYY-MM-DD - [Title]
 **Learning:** [Insight]
 **Action:** [How to apply next time]`
+
+## 2026-07-02 - Optimize DOM iterations in map interaction
+**Learning:** In interactive map applications where UI elements (info windows, active cards) change state synchronously with user interaction, iterating over all elements with \`querySelectorAll\` and \`forEach\` to find the active state causes unnecessary O(n) operations on every click.
+**Action:** Store the currently active element index (e.g., \`activeMarkerIndex\`) to explicitly toggle only the previously active and newly active elements in O(1) time.
