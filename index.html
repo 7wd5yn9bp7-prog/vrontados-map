@@ -925,8 +925,17 @@
             const bounds = new google.maps.LatLngBounds();
             markers.forEach(marker => bounds.extend(marker.getPosition()));
             map.fitBounds(bounds);
-            infoWindows.forEach(iw => iw.close());
-            document.querySelectorAll('.place-card').forEach(card => card.classList.remove('active'));
+
+            if (activeMarkerIndex !== null && infoWindows[activeMarkerIndex]) {
+                infoWindows[activeMarkerIndex].close();
+            }
+
+            if (activeMarkerIndex !== null) {
+                const activeCard = document.getElementById(`place-${activeMarkerIndex}`);
+                if (activeCard) {
+                    activeCard.classList.remove('active');
+                }
+            }
             activeMarkerIndex = null;
         }
 
@@ -1110,8 +1119,10 @@
                 });
 
                 marker.addListener('click', () => {
-                    // Close all other info windows
-                    infoWindows.forEach(iw => iw.close());
+                    // Close the currently open info window
+                    if (activeMarkerIndex !== null && infoWindows[activeMarkerIndex]) {
+                        infoWindows[activeMarkerIndex].close();
+                    }
                     infoWindow.open(map, marker);
 
                     // Update active card
@@ -1175,7 +1186,9 @@
             viewToggle.innerHTML = '<span>🖼️ Προβολή Συλλογής</span>';
 
             // Focus on marker
-            infoWindows.forEach(iw => iw.close());
+            if (activeMarkerIndex !== null && infoWindows[activeMarkerIndex]) {
+                infoWindows[activeMarkerIndex].close();
+            }
             infoWindows[index].open(map, markers[index]);
             map.panTo(markers[index].getPosition());
             map.setZoom(16);
@@ -1225,8 +1238,10 @@
                 `;
 
                 card.addEventListener('click', () => {
-                    // Close all info windows
-                    infoWindows.forEach(iw => iw.close());
+                    // Close the currently open info window
+                    if (activeMarkerIndex !== null && infoWindows[activeMarkerIndex]) {
+                        infoWindows[activeMarkerIndex].close();
+                    }
 
                     // Open the corresponding info window
                     infoWindows[index].open(map, markers[index]);
@@ -1264,10 +1279,13 @@
         }
 
         function setActiveCard(index) {
-            // Remove active class from all cards
-            document.querySelectorAll('.place-card').forEach(card => {
-                card.classList.remove('active');
-            });
+            // Remove active class from previously active card
+            if (activeMarkerIndex !== null) {
+                const prevCard = document.getElementById(`place-${activeMarkerIndex}`);
+                if (prevCard) {
+                    prevCard.classList.remove('active');
+                }
+            }
 
             // Add active class to selected card
             const activeCard = document.getElementById(`place-${index}`);
