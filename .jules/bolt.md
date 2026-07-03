@@ -11,3 +11,6 @@ Only add entries for:
 Format: `## YYYY-MM-DD - [Title]
 **Learning:** [Insight]
 **Action:** [How to apply next time]`
+## 2026-07-03 - Batching DOM Updates
+**Learning:** Inside `index.html`, appending elements directly inside a `forEach` loop triggers multiple DOM reflows and repaints, creating a performance bottleneck for rendering dynamic lists.
+**Action:** Used `DocumentFragment` to batch DOM element insertions before appending them to the actual document container to minimize reflows and repaints.
