@@ -11,3 +11,6 @@ Only add entries for:
 Format: `## YYYY-MM-DD - [Title]
 **Learning:** [Insight]
 **Action:** [How to apply next time]`
+## 2026-07-04 - Optimize DOM queries and insertions
+**Learning:** Multiple calls to `document.querySelectorAll()` when only one element is active or direct `appendChild` operations within loops trigger unnecessary reflows and performance overhead.
+**Action:** Used `document.querySelector()` for targeted updates and `DocumentFragment` for batched DOM insertions to minimize reflows.

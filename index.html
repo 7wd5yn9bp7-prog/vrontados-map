@@ -926,7 +926,13 @@
             markers.forEach(marker => bounds.extend(marker.getPosition()));
             map.fitBounds(bounds);
             infoWindows.forEach(iw => iw.close());
-            document.querySelectorAll('.place-card').forEach(card => card.classList.remove('active'));
+
+            // Performance: Only query and update the currently active card
+            const activeCard = document.querySelector('.place-card.active');
+            if (activeCard) {
+                activeCard.classList.remove('active');
+            }
+
             activeMarkerIndex = null;
         }
 
@@ -1142,6 +1148,9 @@
             const container = document.getElementById('galleryGrid');
             if (container.children.length > 0) return; // Already rendered
 
+            // Performance: Use DocumentFragment to batch DOM insertions
+            const fragment = document.createDocumentFragment();
+
             places.forEach((place, index) => {
                 const card = document.createElement('div');
                 card.className = 'gallery-card';
@@ -1162,8 +1171,10 @@
                         </button>
                     </div>
                 `;
-                container.appendChild(card);
+                fragment.appendChild(card);
             });
+
+            container.appendChild(fragment);
         }
 
         function showOnMap(index) {
@@ -1190,6 +1201,9 @@
 
         function renderPlaceCards() {
             const container = document.getElementById('placesList');
+
+            // Performance: Use DocumentFragment to batch DOM insertions
+            const fragment = document.createDocumentFragment();
 
             places.forEach((place, index) => {
                 const card = document.createElement('div');
@@ -1253,8 +1267,10 @@
                     }
                 });
 
-                container.appendChild(card);
+                fragment.appendChild(card);
             });
+
+            container.appendChild(fragment);
         }
 
         function openStreetView(lat, lng) {
@@ -1264,10 +1280,11 @@
         }
 
         function setActiveCard(index) {
-            // Remove active class from all cards
-            document.querySelectorAll('.place-card').forEach(card => {
-                card.classList.remove('active');
-            });
+            // Performance: Only query and update the currently active card instead of all cards
+            const prevActiveCard = document.querySelector('.place-card.active');
+            if (prevActiveCard) {
+                prevActiveCard.classList.remove('active');
+            }
 
             // Add active class to selected card
             const activeCard = document.getElementById(`place-${index}`);
