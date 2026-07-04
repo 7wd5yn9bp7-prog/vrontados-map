@@ -123,6 +123,12 @@
             background: rgba(255, 255, 255, 0.2);
         }
 
+        .sidebar-toggle:focus-visible {
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(26, 115, 232, 0.4);
+            border-color: var(--primary);
+        }
+
         .sidebar.collapsed .sidebar-toggle {
             position: static;
             transform: none;
@@ -349,6 +355,12 @@
             transform: translateY(-2px);
         }
 
+        .map-btn:focus-visible {
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(26, 115, 232, 0.4);
+            border-color: var(--primary);
+        }
+
         .map-btn i {
             font-size: 1rem;
         }
@@ -373,6 +385,12 @@
         .street-view-btn:hover {
             transform: scale(1.05);
             box-shadow: 0 4px 12px rgba(26, 115, 232, 0.4);
+        }
+
+        .street-view-btn:focus-visible {
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(26, 115, 232, 0.4);
+            transform: scale(1.05);
         }
 
         .card-actions {
