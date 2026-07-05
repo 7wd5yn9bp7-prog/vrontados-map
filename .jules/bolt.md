@@ -11,3 +11,7 @@ Only add entries for:
 Format: `## YYYY-MM-DD - [Title]
 **Learning:** [Insight]
 **Action:** [How to apply next time]`
+
+## 2026-07-05 - DOM batching and object property caching optimization
+**Learning:** The application had suboptimal performance during rendering of place lists and gallery cards due to calculating distances on every render and using multiple appendChild DOM operations within a loop.
+**Action:** Used DocumentFragment to batch DOM insertions to minimize layout thrashing, and cached the expensive distance calculation result inside the place object for subsequent reuse.
