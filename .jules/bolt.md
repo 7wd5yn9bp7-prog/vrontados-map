@@ -11,3 +11,6 @@ Only add entries for:
 Format: `## YYYY-MM-DD - [Title]
 **Learning:** [Insight]
 **Action:** [How to apply next time]`
+## 2026-07-06 - Optimize List Rendering with DocumentFragment
+**Learning:** Repeatedly appending elements directly to the DOM within a loop (e.g., `container.appendChild(card)`) causes continuous layout thrashing, recalculations, and repaints in the browser.
+**Action:** Use a `DocumentFragment` to batch DOM insertions. Append elements to the fragment during the loop, and then append the fragment to the container once at the end. This guarantees only a single reflow/repaint, which is critical for rendering performance in lists.
