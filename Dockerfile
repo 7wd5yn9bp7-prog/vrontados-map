@@ -9,4 +9,8 @@ COPY nginx.conf /etc/nginx/nginx.conf
 # Expose port 8080 (Cloud Run default)
 EXPOSE 8080
 
+COPY docker-entrypoint.sh /docker-entrypoint.sh
+RUN chmod +x /docker-entrypoint.sh
+ENTRYPOINT ["/docker-entrypoint.sh"]
+
 CMD ["nginx", "-g", "daemon off;"]
